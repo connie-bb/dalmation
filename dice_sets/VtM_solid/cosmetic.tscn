@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dkv6dc70la7qf"]
+
+[ext_resource type="PackedScene" uid="uid://vglhyqvtm5a6" path="res://dice_sets/VtM_solid/VtM_solid.glb" id="1_as3my"]
+[ext_resource type="Shader" uid="uid://dyhb32b3xscv4" path="res://shaders/dice/die_pbr.gdshader" id="2_5x4td"]
+[ext_resource type="Texture2D" uid="uid://w8rgkijre0gt" path="res://dice_sets/VtM_solid/AlbedoAlpha.exr" id="3_q1v5d"]
+[ext_resource type="Texture2D" uid="uid://dg8rqwiq0uhfu" path="res://dice_sets/VtM_solid/Normal.png" id="4_p82il"]
+[ext_resource type="Texture2D" uid="uid://c7h3m2okuhrjj" path="res://dice_sets/VtM_solid/ORM.png" id="5_hkqgp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rvp1v"]
+render_priority = 0
+shader = ExtResource("2_5x4td")
+shader_parameter/albedo_texture = ExtResource("3_q1v5d")
+shader_parameter/orm_texture = ExtResource("5_hkqgp")
+shader_parameter/normal_map_texture = ExtResource("4_p82il")
+shader_parameter/ao_intensity = 1.0
+shader_parameter/floor_y = 0.0
+
+[node name="cosmetic" unique_id=369564538 instance=ExtResource("1_as3my")]
+
+[node name="d4" parent="." index="0" unique_id=512102364]
+surface_material_override/0 = SubResource("ShaderMaterial_rvp1v")
+
+[node name="d6" parent="." index="1" unique_id=298494976]
+surface_material_override/0 = SubResource("ShaderMaterial_rvp1v")
+
+[node name="d8" parent="." index="2" unique_id=813294888]
+surface_material_override/0 = SubResource("ShaderMaterial_rvp1v")
+
+[node name="d10" parent="." index="3" unique_id=1071414694]
+surface_material_override/0 = SubResource("ShaderMaterial_rvp1v")
+
+[node name="d12" parent="." index="4" unique_id=2009609241]
+surface_material_override/0 = SubResource("ShaderMaterial_rvp1v")
+
+[node name="d20" parent="." index="5" unique_id=106864579]
+surface_material_override/0 = SubResource("ShaderMaterial_rvp1v")
+
+[node name="d100" parent="." index="6" unique_id=1418093404]
+surface_material_override/0 = SubResource("ShaderMaterial_rvp1v")

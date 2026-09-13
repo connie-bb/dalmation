@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://deidr3vynuci5"
+path="res://.godot/imported/thumbnail.png-d0515ff42e53b4e236ddbcad2f77826b.image"
+
+[deps]
+
+source_file="res://dice_sets/WtA_solid/thumbnail.png"
+dest_files=["res://.godot/imported/thumbnail.png-d0515ff42e53b4e236ddbcad2f77826b.image"]
+
+[params]
+

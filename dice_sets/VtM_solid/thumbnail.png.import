@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://b1ooo8sfyrfgu"
+path="res://.godot/imported/thumbnail.png-0fd5f08a38b3ce2ea31c7921159e3e01.image"
+
+[deps]
+
+source_file="res://dice_sets/VtM_solid/thumbnail.png"
+dest_files=["res://.godot/imported/thumbnail.png-0fd5f08a38b3ce2ea31c7921159e3e01.image"]
+
+[params]
+
