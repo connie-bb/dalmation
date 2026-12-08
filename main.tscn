@@ -2,10 +2,7 @@
 
 [ext_resource type="Script" uid="uid://die758t1kg2s7" path="res://backend/roll_editor.gd" id="1_gngh3"]
 [ext_resource type="Script" uid="uid://ehmufl88hplj" path="res://backend/roll_history.gd" id="2_0n3wm"]
-[ext_resource type="Shader" uid="uid://12sxyk1cject" path="res://shaders/env/candle_flame.gdshader" id="3_f6a44"]
-[ext_resource type="Texture2D" uid="uid://be1cnfjg505tx" path="res://backgrounds/toybox/toybox_hdri.exr" id="3_qnost"]
-[ext_resource type="Texture2D" uid="uid://5iul6xek5i1l" path="res://backgrounds/tavern/Candle_flame.png" id="4_0cbny"]
-[ext_resource type="PackedScene" uid="uid://d3gmy8l2rgcb3" path="res://backgrounds/toybox/toybox.tscn" id="4_wnkbs"]
+[ext_resource type="PackedScene" uid="uid://biqi33qtxphoj" path="res://backgrounds/tavern/cosmetic.tscn" id="2_uypp3"]
 [ext_resource type="Script" uid="uid://cfhcd087u5cur" path="res://backend/dice_roller.gd" id="5_f6a44"]
 [ext_resource type="Script" uid="uid://d4fb3mx7rv61w" path="res://backend/cosmetics_manager.gd" id="5_qnost"]
 [ext_resource type="Script" uid="uid://dfsdmi1aykny3" path="res://backend/spawnable_dice.gd" id="6_0cbny"]
@@ -50,20 +47,6 @@
 [ext_resource type="PackedScene" uid="uid://dobxx1ey2th5x" path="res://gui/elements/alert.tscn" id="44_pjuso"]
 [ext_resource type="PackedScene" uid="uid://cp12u2ceboqrg" path="res://gui/elements/loading_screen.tscn" id="47_wnkbs"]
 
-[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1u8w0"]
-panorama = ExtResource("3_qnost")
-
-[sub_resource type="Sky" id="Sky_h2yge"]
-sky_material = SubResource("PanoramaSkyMaterial_1u8w0")
-
-[sub_resource type="Environment" id="Environment_0xm2m"]
-background_mode = 2
-sky = SubResource("Sky_h2yge")
-ambient_light_source = 3
-tonemap_mode = 4
-adjustment_enabled = true
-adjustment_saturation = 1.13
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_0xm2m"]
 size = Vector3(19, 2, 17)
 
@@ -85,32 +68,6 @@ size = Vector3(2, 7, 16.4167)
 [sub_resource type="BoxShape3D" id="BoxShape3D_7pb30"]
 size = Vector3(2, 7, 16.3911)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_o62f7"]
-size = Vector2(1.54, 2)
-subdivide_width = 6
-subdivide_depth = 6
-center_offset = Vector3(0, 1, 0)
-orientation = 2
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_hrvbo"]
-noise_type = 3
-frequency = 0.0483
-fractal_octaves = 2
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0cbny"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_hrvbo")
-seamless = true
-seamless_blend_skirt = 0.285
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_j1ef5"]
-render_priority = 0
-shader = ExtResource("3_f6a44")
-shader_parameter/flame_texture = ExtResource("4_0cbny")
-shader_parameter/wiggle_noise = SubResource("NoiseTexture2D_0cbny")
-shader_parameter/flame_intensity = 0.0
-
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_w48qg"]
 points = PackedVector3Array(0.749539, -1.30048, 1, -0.749539, -1.30048, 1, 0.749539, -1.30048, -1, -0.000146687, 0, -0.000195742, -0.749539, -1.30048, -1)
 
@@ -126,12 +83,6 @@ shader_parameter/bottom_right_border = Vector2(105, 105)
 physics_interpolation_mode = 1
 
 [node name="env" type="Node3D" parent="." unique_id=1343263286]
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="env" unique_id=175124740]
-environment = SubResource("Environment_0xm2m")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="env" unique_id=1530864367]
-transform = Transform3D(0.870167, -0.426741, 0.246379, 0, 0.5, 0.866025, -0.492758, -0.753586, 0.435083, 3.3308, 1.38015, 0)
 
 [node name="collisions" type="StaticBody3D" parent="env" unique_id=930850142]
 transform = Transform3D(1.40477, 0, 0, 0, 1.40477, 0, 0, 0, 1.40477, 0, -0.699434, 0)
@@ -173,16 +124,7 @@ transform = Transform3D(0.999993, 0, 0, 0, 0.999993, 0, 0, 0, 0.999993, -4.50661
 shape = SubResource("BoxShape3D_7pb30")
 debug_color = Color(0.243351, 0.375913, 1, 1)
 
-[node name="toybox" parent="env" unique_id=1888180971 instance=ExtResource("4_wnkbs")]
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="env/toybox" unique_id=1870067895]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45458984, 0)
-height = 2.9091797
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="env/toybox" unique_id=1818196942]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
-mesh = SubResource("PlaneMesh_o62f7")
-surface_material_override/0 = SubResource("ShaderMaterial_j1ef5")
+[node name="Cosmetic" parent="env" unique_id=1558198726 instance=ExtResource("2_uypp3")]
 
 [node name="cosmetics_manager" type="Node" parent="." unique_id=305867046 node_paths=PackedStringArray("alert")]
 script = ExtResource("5_qnost")

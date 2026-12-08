@@ -3,31 +3,27 @@ render_mode unshaded;
 
 uniform sampler2D flame_texture: source_color;
 uniform sampler2D wiggle_noise;
-uniform float flame_intensity: hint_range( 0.0, 1.0 ) = 0.5;
+uniform float flame_flicker: hint_range( 0.0, 1.0 ) = 0.5;
 
 const float wiggle_intensity = 0.6;
-const float overdrive = 2.0;
 const float wiggle_speed = 0.4; //UV units/s
+const float overdrive = 2.0;
 const float prop_delay = 0.1; //seconds, propogation from bottom to top
 
 void vertex() {
-	// Wiggle that shit.
-	// Combine two looping noise samples to create dynamic behaviour.
+	// Flame wiggles side to side.
+	// Combine two looping noise samples to create non-looping behaviour.
 	vec2 uv = vec2( TIME * wiggle_speed * 0.43, TIME * wiggle_speed );
-	
-	// Top of flame is delayed.
-	uv.y += ( UV.y * prop_delay );
-	
-	vec4 noise_sample = texture( wiggle_noise, uv );
-	float offset = ( noise_sample.x + noise_sample.y ) / 2.0 - 0.5;
-	
-	// Flame doesn't move as much at the bottom.
-	offset *= 1.0 - UV.y;
+	uv.y += ( UV.y * prop_delay );	// Top of flame is delayed.
+	float noise_sample = texture( wiggle_noise, uv ).x;
+	float offset = noise_sample - 0.5;
+	offset *= 1.0 - UV.y;	// Flame doesn't move as much at the bottom.
 	offset *= wiggle_intensity;
 	VERTEX.x += offset;
 	
-	// Flame scales with flame intensity.
-	VERTEX *= ( 0.9 + ( flame_intensity * 0.1 ) );
+	// Flame brightness changes over time.
+	// Flame scales with flame brightness.
+	VERTEX *= ( 0.7 + ( flame_flicker * 0.3 ) );
 }
 
 void fragment() {
@@ -35,8 +31,3 @@ void fragment() {
 	ALPHA = flame_tex_sample.a;
 	ALBEDO = flame_tex_sample.rgb * overdrive;
 }
-
-//void light() {
-//	// Called for every pixel for every light affecting the material.
-//	// Uncomment to replace the default light processing function with this one.
-//}
