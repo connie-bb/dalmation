@@ -14,7 +14,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="dalmation_dicemaking"
+config/name="dalmation"
 run/main_scene="uid://kjwii3dmxeqk"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="dalmation"
