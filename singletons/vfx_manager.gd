@@ -8,7 +8,7 @@ var die_positions: Array[ Vector3 ]
 var flame_flicker: float = 0.5
 # Stuff used to generate flame_flicker.
 var flame_sample_pos: float = 0.0
-const flame_flicker_speed: float = 40 # Pixels per second. Very arbitrary :/
+const flame_flicker_speed: float = 50 # Pixels per second. Very arbitrary :/
 var flame_noise: Noise = preload( "res://shaders/env/flame_noise.tres" )
 
 func _ready():
